@@ -1,0 +1,60 @@
+import os
+import cv2
+import numpy as np
+
+os.makedirs("data/images", exist_ok=True)
+
+# Початкові слова
+base_words = ["hello", "world", "cat", "dog", "python", "ai", "data"]
+
+# Нові слова
+new_words = [
+    "clot", "cacti", "carnal", "singe", "hatch", "tether", "grotto",
+    "acorn", "reboot", "frizzy", "teasel", "lexis", "induct", "glider",
+    "fringe", "payout", "frowzy", "nifty", "solely", "mutter", "quell",
+    "pond", "insure", "gulley", "unwary", "dock", "astute", "ponder",
+    "gurgle", "clergy", "notion", "urbex", "replay", "frothy", "mason",
+    "shrug", "sigil", "mantis", "ingot", "mold", "skew", "tactic",
+    "facade", "twitch", "duplex", "spire", "darken", "carpal",
+    "pallid", "nimble"
+]
+
+# Об'єднуємо
+all_words = base_words + new_words
+
+with open("data/labels.txt", "w") as f:
+    index = 0
+
+    # Повторюємо 100 разів
+    for _ in range(100):
+        for word in all_words:
+            
+            # Створюємо біле зображення
+            img = np.ones((32, 128), dtype=np.uint8) * 255
+            
+            # Додаємо текст
+            cv2.putText(img, word, (5, 25),
+                        cv2.FONT_HERSHEY_SIMPLEX,
+                        0.7, (0,), 2)
+
+            filename = f"img{index}.png"
+            
+            # Зберігаємо
+            cv2.imwrite(f"data/images/{filename}", img)
+
+            # Запис у labels
+            f.write(f"{filename} {word}\n")
+
+            index += 1
+
+
+
+
+
+import cv2
+import numpy as np
+
+text = "sun"
+img = np.ones((32, 128), dtype=np.uint8) * 255  # білий фон
+cv2.putText(img, text, (2, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0,), 2)
+cv2.imwrite("custom.png", img)
